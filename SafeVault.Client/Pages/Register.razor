@@ -1,0 +1,82 @@
+﻿@page "/register"
+
+@using Blazored.LocalStorage
+@using SafeVault.Client.Providers
+@using SafeVault.Shared.Models
+
+@inject HttpClient Http
+@inject NavigationManager NavigationManager
+@inject ILocalStorageService LocalStorage // Inject local storage
+@inject AuthenticationStateProvider AuthStateProvider // Inject the provider
+
+<PageTitle>Register</PageTitle>
+
+<h1>Register</h1>
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<EditForm Model="@_user" OnValidSubmit="@HandleRegister">
+
+    <DataAnnotationsValidator />
+
+    <div class="form-group">
+        <label for="email">Email address:</label>
+        <InputText id="email" class="form-control" @bind-Value="_user.Email" />
+        <ValidationMessage For="@(() => _user.Email)" />
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password:</label>
+        <InputText id="password" type="password" class="form-control" @bind-Value="_user.Password" />
+        <ValidationMessage For="@(() => _user.Password)" />
+    </div>
+
+    <div class="form-group">
+        <label for="first-name">First name:</label>
+        <InputText id="first-name" class="form-control" @bind-Value="_user.FirstName" />
+        <ValidationMessage For="@(() => _user.FirstName)" />
+    </div>
+
+    <div class="form-group">
+        <label for="last-name">Last name:</label>
+        <InputText id="last-name" class="form-control" @bind-Value="_user.LastName" />
+        <ValidationMessage For="@(() => _user.LastName)" />
+    </div>
+
+    <div class="form-group">
+        <label for="address">Address:</label>
+        <InputText id="address" class="form-control" @bind-Value="_user.Address" />
+        <ValidationMessage For="@(() => _user.Address)" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Register</button>
+
+</EditForm>
+
+@code {
+    private User _user = new User() { Email = "", Password = "", FirstName = "", LastName = "", Address = "" };
+
+    private string errorMessage;
+
+    private async Task HandleRegister()
+    {
+        errorMessage = string.Empty;
+
+        // Send the login data to the server's Login API endpoint
+        var responseFromRegistering = await Http.PostAsJsonAsync("api/users", _user);
+
+        if (responseFromRegistering.IsSuccessStatusCode)
+        {
+            // Send the login data to the server's Login API endpoint
+            // Navigate to the home page or another protected page
+            NavigationManager.NavigateTo("/login", forceLoad: true); // forceLoad often helps reset state immediately
+        }
+        else
+        {
+            errorMessage = "Invalid registering attempt. Please check your credentials.";
+        }
+    }
+}

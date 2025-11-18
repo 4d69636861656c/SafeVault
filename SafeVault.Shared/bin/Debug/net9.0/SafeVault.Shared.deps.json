@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "SafeVault.Shared/1.0.0": {
+        "runtime": {
+          "SafeVault.Shared.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "SafeVault.Shared/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

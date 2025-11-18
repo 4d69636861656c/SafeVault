@@ -1,0 +1,127 @@
+﻿@page "/users"
+@attribute [Authorize(Roles = "Admin, Manager")]
+
+@using Microsoft.AspNetCore.Authorization
+@using SafeVault.Shared.DTOs
+@using SafeVault.Shared.Models
+@using Microsoft.AspNetCore.Components.Authorization
+
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject HttpClient Http
+@inject NavigationManager NavigationManager
+
+<PageTitle>Users</PageTitle>
+
+<h1>Users</h1>
+
+<p>This component demonstrates fetching data from the server.</p>
+
+@if (users == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>E-Mail</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Address</th>
+                <AuthorizeView Roles="Admin" Context="InnerContext">
+                    <Authorized>
+                        <th>Delete</th>
+                    </Authorized>
+                </AuthorizeView>
+            </tr>
+        </thead>
+        <tbody>
+            @if (users?.Count > 0)
+            {
+                @foreach (var user in users)
+                {
+                    <tr>
+                        <td>@user.Id</td>
+                        <td>@user.Email</td>
+                        <td>@user.FirstName</td>
+                        <td>@user.LastName</td>
+                        <td>@user.Address</td>
+                        <AuthorizeView Roles="Admin" Context="InnerContext">
+                            <Authorized>
+                                <td><button class="btn btn-danger" @onclick="@(e => DeleteUser(user.Id))">Delete</button></td>
+                            </Authorized>
+                        </AuthorizeView>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td>No data ...</td>
+                    <td>No data ...</td>
+                    <td>No data ...</td>
+                    <td>No data ...</td>
+                    <td>No data ...</td>
+                    <td>No data ...</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<UserDto> users = new List<UserDto>();
+
+    // Define the specific options required for deserialization in the component
+    private System.Text.Json.JsonSerializerOptions _jsonOptions = new System.Text.Json.JsonSerializerOptions
+    {
+        ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.Preserve,
+        // Add other options if you have them, e.g., PropertyNameCaseInsensitive = true
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var response = await Http.GetAsync("api/users");
+
+            response.EnsureSuccessStatusCode(); // Throws if not 200 OK
+
+            // Fetch the data using the new wrapper DTO structure
+            var responseWrapper = await Http.GetFromJsonAsync<UserReferenceDto<UserDto>>("api/users");
+
+            if (response.IsSuccessStatusCode && responseWrapper != null && responseWrapper.Values != null)
+            {
+                // Assign the inner $values list to your users list
+                users = responseWrapper.Values;
+            }
+            else
+            {
+                users = new List<UserDto>();
+            }
+        }
+        catch (HttpRequestException ex)
+        {
+            Console.WriteLine($"API Request failed: {ex.Message}");
+
+            if (ex.StatusCode == System.Net.HttpStatusCode.Unauthorized || ex.StatusCode == System.Net.HttpStatusCode.Forbidden)
+            {
+                NavigationManager.NavigateTo("login");
+            }
+        }
+        catch (System.Text.Json.JsonException ex)
+        {
+            // This error should now be gone because we configured the options
+            Console.WriteLine($"JSON Deserialization failed: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteUser(int id)
+    {
+        await Http.DeleteAsync($"api/users/{id}");
+
+        await this.OnInitializedAsync();
+    }
+}

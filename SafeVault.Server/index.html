@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>SafeVault Client</title>
+    <base href="/" />
+    <!-- Add references to your client-side CSS files here if needed (e.g., bootstrap) -->
+    <link href="_framework/scoped.styles.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- This is where the Blazor App component will render -->
+    <div id="app">
+        <!-- This content is shown while the client is loading -->
+        <div style="display:flex; justify-content:center; align-items:center; height:100vh;">
+            <div style="text-align:center;">
+                <h1>SafeVault Client</h1>
+                <p>Loading...</p>
+                <!-- Optional: add a simple spinner graphic here if you want -->
+            </div>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+    <script src="_content/Microsoft.AspNetCore.Components.WebAssembly.Authentication/AuthenticationService.js"></script>
+
+    <!-- The critical script that starts the Blazor runtime -->
+    <!-- Note: I have removed the 'integrity' and 'crossorigin' attributes to fix your previous errors -->
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

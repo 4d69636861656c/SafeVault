@@ -1,0 +1,49 @@
+﻿@inherits LayoutComponentBase
+
+@using Blazored.LocalStorage
+@using SafeVault.Client.Providers
+@using SafeVault.Shared.Models
+
+@inject HttpClient Http
+@inject NavigationManager NavigationManager
+@inject ILocalStorageService LocalStorage // Inject local storage
+@inject AuthenticationStateProvider AuthStateProvider // Inject the provider
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <AuthorizeView>
+                <Authorized>
+                    <div style="margin-right:20px">@context.User.Identity.Name</div>
+                    <button class="btn btn-primary" @onclick="Logout">Logout</button>
+                </Authorized>
+                <NotAuthorized>
+                    <a href="/login" target="/Login">Login</a>
+                </NotAuthorized>
+            </AuthorizeView>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+@code
+{
+    public async Task Logout()
+    {
+        // (Optional) Call the Server-Side Logout API for confirmation
+        // await _httpClient.PostAsync("api/logout", null); 
+
+        // 2. Remove the token from storage (localStorage/sessionStorage)
+        await LocalStorage.RemoveItemAsync("authToken"); 
+
+        // 3. Notify the Authentication State Provider
+        ((CustomAuthStateProvider)AuthStateProvider).NotifyUserLogout();
+    }
+}

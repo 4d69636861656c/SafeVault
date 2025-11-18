@@ -1,0 +1,89 @@
+﻿@page "/login"
+
+@using Blazored.LocalStorage
+@using SafeVault.Client.Providers
+@using SafeVault.Shared.DTOs
+@using SafeVault.Shared.Models
+
+@inject HttpClient Http
+@inject NavigationManager NavigationManager
+@inject ILocalStorageService LocalStorage // Inject local storage
+@inject AuthenticationStateProvider AuthStateProvider // Inject the provider
+
+<PageTitle>Login</PageTitle>
+
+<h1>Login</h1>
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<EditForm Model="@_loginData" OnValidSubmit="@HandleLogin">
+
+    <DataAnnotationsValidator />
+
+    <div class="form-group">
+        <label for="email">Email address:</label>
+        <InputText id="email" class="form-control" @bind-Value="_loginData.Email" />
+        <ValidationMessage For="@(() => _loginData.Email)" />
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password:</label>
+        <InputText id="password" type="password" class="form-control" @bind-Value="_loginData.Password" />
+        <ValidationMessage For="@(() => _loginData.Password)" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Log In</button>
+
+    <div class="top-row px-4">
+        No account? <a href="/register"> Register here. </a>
+    </div>
+
+</EditForm>
+
+@code {
+    private UserLoginDto _loginData = new UserLoginDto() { Email = string.Empty, Password = string.Empty };
+
+    private string errorMessage;
+
+    private async Task HandleLogin()
+    {
+        errorMessage = string.Empty;
+
+        try
+        {
+            // Send the login data to the server's Login API endpoint
+            HttpResponseMessage? response = await Http.PostAsJsonAsync("api/Login", _loginData);
+
+            if (response.IsSuccessStatusCode)
+            {
+                var result = await response.Content.ReadFromJsonAsync<LoginResult>();
+
+                // Store the token in local storage
+                await LocalStorage.SetItemAsync("authToken", result.Token);
+
+                // Notify the application that the user is authenticated
+                ((CustomAuthStateProvider)AuthStateProvider).NotifyUserAuthentication(result.Token);
+
+                // Navigate to the home page or another protected page
+                NavigationManager.NavigateTo("/", forceLoad: true); // forceLoad often helps reset state immediately
+            }
+            else
+            {
+                errorMessage = "Invalid login attempt. Please check your credentials.";
+            }
+        }
+        catch (HttpRequestException ex)
+        {
+            errorMessage = "A network error occurred. Check server connectivity.";
+        }
+    }
+
+    // A helper class to deserialize the JSON response from the server
+    private class LoginResult
+    {
+        public string Token { get; set; }
+    }
+}

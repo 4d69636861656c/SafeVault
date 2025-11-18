@@ -1,0 +1,43 @@
+@SafeVault_HostAddress = http://localhost:5234
+
+### Root
+GET {{SafeVault_HostAddress}}/
+
+### Get All Users
+GET {{SafeVault_HostAddress}}/api/users
+
+### Get User By ID
+GET {{SafeVault_HostAddress}}/api/users/32
+
+### Delete User
+DELETE {{SafeVault_HostAddress}}/api/users/1
+
+### Login As Admin
+POST  {{SafeVault_HostAddress}}/api/login?useCookies=true
+Content-Type: application/json
+
+{
+    "Email": "administrator@regularemail.com", 
+    "Password": "jk6fshjfg@12hdfkjshkgHJJHgKHJKH"
+}
+
+### Login As Regular User
+POST  {{SafeVault_HostAddress}}/api/login?useCookies=true
+Content-Type: application/json
+
+{
+    "Email": "regularuser1@regularemail.com", 
+    "Password": "jk1fshjfg@12hdfkjshkgHJJHgKHJKH"
+}
+
+### Register (Creates New User)
+POST  {{SafeVault_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+    "Email": "masterchief4@regularemail.com", 
+    "Password": "jkfshjfg@12hJHgKHJa1",
+    "FirstName": "FirstName",
+    "LastName": "LastName",
+    "Address": "Test"
+}

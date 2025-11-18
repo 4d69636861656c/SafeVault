@@ -1,0 +1,11 @@
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\bin\Debug\net9.0\SafeVault.Shared.deps.json
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\bin\Debug\net9.0\SafeVault.Shared.dll
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\bin\Debug\net9.0\SafeVault.Shared.pdb
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\obj\Debug\net9.0\SafeVault.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\obj\Debug\net9.0\SafeVault.Shared.AssemblyInfoInputs.cache
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\obj\Debug\net9.0\SafeVault.Shared.AssemblyInfo.cs
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\obj\Debug\net9.0\SafeVault.Shared.csproj.CoreCompileInputs.cache
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\obj\Debug\net9.0\SafeVault.Shared.dll
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\obj\Debug\net9.0\refint\SafeVault.Shared.dll
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\obj\Debug\net9.0\SafeVault.Shared.pdb
+C:\Users\miiordache\source\repos\SafeVaultSolution\SafeVault.Shared\obj\Debug\net9.0\ref\SafeVault.Shared.dll
